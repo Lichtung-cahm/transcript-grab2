@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">字幕抓取</string>
+    <string name="share_label">提取文字稿</string>
+    <string name="url_hint">粘贴 YouTube 链接（留空则读剪贴板）</string>
+    <string name="btn_extract">提取</string>
+    <string name="btn_pick">换字幕轨</string>
+    <string name="btn_copy">复制</string>
+    <string name="btn_share">分享</string>
+    <string name="btn_save">保存 txt</string>
+    <string name="btn_update">更新 yt-dlp</string>
+    <string name="transcript_placeholder">文字稿会显示在这里。</string>
+</resources>
