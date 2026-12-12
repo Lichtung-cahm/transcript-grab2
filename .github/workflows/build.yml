@@ -21,10 +21,16 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # 下载依赖偶尔会被限流，失败时等一会儿重试，最多 3 次
       - name: Build debug APK
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon --stacktrace assembleDebug
+          for i in 1 2 3; do
+            ./gradlew --no-daemon --stacktrace assembleDebug && exit 0
+            echo "第 $i 次编译失败，60 秒后重试…"
+            sleep 60
+          done
+          exit 1
 
       - name: Rename APK
         run: |
